@@ -1,0 +1,12 @@
+class Solution:
+    def lengthOfLastWord(self, s: str) -> int:
+        s=s[::-1]
+        while s[0]==" ":
+            s=s[1:]
+        k=0
+        for i in s: 
+            if i==" ":
+                return k
+            else:
+                k+=1
+        return k
