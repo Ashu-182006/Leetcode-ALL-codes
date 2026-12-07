@@ -1,0 +1,27 @@
+class Solution:
+    def minimumBuckets(self, h: str) -> int:
+        r=0
+        if len(h)>2:
+            if "HHH" in h or (h[0]=="H" and h[1]=="H") or (h[-1]=="H" and h[-2]=="H") :
+                return -1
+        if h==".":
+            return 0
+        if h=="HH" or h=="H" :
+            return -1
+        if h=="H." or h==".H":
+            return 1
+        i=0
+        while i!=len(h):
+            if h[i]=="H" and i+2<len(h) and h[i+2]=="H":
+                r+=1
+                i+=3
+            elif h[i]=="H":
+                if (i==0 and h[i+1]==".") or (i==len(h) and h[i-1]=="."):
+                    r+=1
+                    i+=1
+                elif h[i-1]=="." or h[i+1]=='.':
+                    r+=1
+                    i+=1
+            else:
+                i+=1
+        return r
