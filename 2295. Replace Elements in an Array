@@ -1,0 +1,8 @@
+class Solution:
+    def arrayChange(self, nums: list[int], op: list[list[int]]) -> list[int]:
+        d = {n:i for i,n in enumerate(nums)}
+        for i,j in op:
+            k=d.pop(i)
+            nums[k]=j
+            d[j]=k
+        return nums
