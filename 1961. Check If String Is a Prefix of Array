@@ -1,0 +1,21 @@
+class Solution:
+    def isPrefixString(self, s: str, words: list[str]) -> bool:
+        # a=0
+        # for i in words:
+        #     a+=len(i)
+        # if len(s)<a:
+        #     return False
+        # for i in words:
+        #     if i not in s:
+        #         return False
+        #     s=s.replace(i,"")
+        #     if s=="":
+        #         return True
+        a=""
+        for i in words:
+            a+=i
+            if a==s:
+                return True
+            if len(a)>len(s):
+                return False
+        return False
