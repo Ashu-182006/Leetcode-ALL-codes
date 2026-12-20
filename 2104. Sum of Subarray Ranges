@@ -1,0 +1,14 @@
+class Solution:
+    def subArrayRanges(self, nums: list[int]) -> int:
+        a=0
+        b=len(nums)
+        for i in range(b):
+            c=nums[i]
+            d=nums[i]
+            for j in range(i, b):
+                if nums[j]<c:
+                    c=nums[j]
+                if nums[j]>d:
+                    d=nums[j]
+                a+=d-c
+        return a
