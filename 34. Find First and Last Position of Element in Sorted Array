@@ -1,0 +1,6 @@
+class Solution:
+    def searchRange(self, s: list[int], t: int) -> list[int]:
+        l=bisect_left(s,t)
+        if l==len(s) or s[l]!=t:
+            return [-1,-1]
+        return [l,bisect_right(s,t)-1]
