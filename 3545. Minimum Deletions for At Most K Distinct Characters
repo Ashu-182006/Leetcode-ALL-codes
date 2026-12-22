@@ -1,0 +1,14 @@
+class Solution:
+    def minDeletion(self, s: str, k: int) -> int:
+        a=set(s)
+        p=[]
+        r=0
+        d=len(a)-k
+        if d<=0:
+            return 0
+        for i in a:
+            p.append(s.count(i))
+        p.sort()
+        for i in range(d):
+            r+=p[i]
+        return r
