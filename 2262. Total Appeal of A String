@@ -1,0 +1,10 @@
+class Solution:
+    def appealSum(self, s: str):
+        k=0
+        p=len(s)
+        l={}
+        for i,j in enumerate(s):
+            r=l.get(j,-1)
+            k+=(i-r)*(p-i)
+            l[j]=i
+        return k
