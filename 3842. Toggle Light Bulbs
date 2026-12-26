@@ -1,0 +1,8 @@
+class Solution:
+    def toggleLightBulbs(self, b: list[int]) -> list[int]:
+        k=[]
+        s=sorted(set(b),reverse=True)
+        for i in s:
+            if b.count(i)%2!=0:
+                k.append(i)
+        return sorted(k)
