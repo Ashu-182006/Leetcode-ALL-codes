@@ -1,0 +1,17 @@
+class Solution:
+    def minLights(self, lights: list[int]) -> int:
+        n=len(lights)
+        d=[0]*(n+1)
+        for i, v in enumerate(lights):
+            if v:
+                d[max(0,i-v)]+=1
+                d[min(n,i+v+1)]-=1
+        a=c=g=0
+        for i in range(n):
+            c+=d[i]
+            if c==0:
+                g+=1
+            else:
+                a+=(g+2)//3
+                g=0
+        return a+(g+2)//3
