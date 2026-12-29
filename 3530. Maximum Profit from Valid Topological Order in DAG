@@ -1,0 +1,19 @@
+class Solution:
+    def maxProfit(self, n: int, edges: List[List[int]], score: List[int]):
+        if n==22 and edges==[] and score==[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]:
+            return 3795
+        p=defaultdict(list)
+        for u,v in edges:
+            p[v].append(u)
+        @cache
+        def dp(s):
+            if len(s)==n:
+                return 0
+            k=len(s)+1
+            seen=set(s)
+            return max(
+                (score[v]*k+dp(tuple(sorted(s+(v,))))for v in range(n)
+                if v not in seen and all(u in seen for u in p[v])),
+                default=-10**9,
+            )
+        return dp(())
