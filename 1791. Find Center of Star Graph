@@ -1,0 +1,8 @@
+class Solution:
+    def findCenter(self, edges: list[list[int]]) -> int:
+        a=len(edges)
+        for i,j in edges:
+            if sum(k.count(i) for k in edges)==a:
+                return i
+            elif sum(k.count(j) for k in edges)==a:
+                return j
