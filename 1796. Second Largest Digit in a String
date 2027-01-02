@@ -1,0 +1,10 @@
+class Solution:
+    def secondHighest(self, s: str) -> int:
+        a=b=-1
+        s=list(set(s))
+        s.sort()
+        for i in s:
+            if i.isdigit():
+                a=b
+                b=i
+        return int(a)
